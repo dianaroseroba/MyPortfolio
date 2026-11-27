@@ -1,238 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diana Rosero</title>
-<meta name="description" content="Diana Rosero · Ingeniera de Datos en Pasto, Colombia. SQL, Python, Teradata, ETL, GCP e IA aplicada.">
+<meta name="description" content="Diana Rosero, Ingeniera de Datos en Pasto, Colombia. SQL, Python, Teradata, ETL, Google Cloud e IA aplicada.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Diana Rosero · Ingeniera de Datos">
-<meta property="og:description" content="Portafolio: proyectos de ingeniería de datos, IA y aplicaciones para negocios.">
+<meta property="og:description" content="Proyectos de ingeniería de datos, IA y software para negocios reales.">
 <meta property="og:image" content="assets/diana-rosero.webp">
-<meta name="theme-color" content="#0F1F17">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: dark green "graph paper" page; hero = big name left, photo inside a sage-framed arch right; sections as a single 1120px column with a mono label rail. */
-/* Single dark "terminal-forest" look: palette #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337, plus a lime glow accent. */
-:root{
-  --paper:#0F1F17; --paper-2:#1E3A2E; --surface:#142A20;
-  --olive:#C7CBB8; --olive-2:#8FA38A; --sage:#3E5A3F; --sage-soft:#1E3A2E;
-  --ink:#E4E7DA; --muted:#9CA796; --line:#28443A; --grid:rgba(199,203,184,.045);
-  --spark:#C8E66A; --glow:rgba(200,230,106,.10);
-  --on-olive:#0F1F17; --name:#6B7F67; --slate:#3D4337;
-  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  color-scheme:dark;
+/* VOICE    quiet, confident, product-launch: few words, a lot of air
+   IDEA     a product page for a person: one big statement, specs in large figures, work shown as tiles
+   PICTURE  the portrait in a large rounded frame, then app screenshots as the "product shots"
+   COLOUR   pure white / black at night, ink #1d1d1f, tile grey #f5f5f7, one deep green for links
+   TYPE     system SF on Apple devices, Inter elsewhere; bold display, regular text
+   LAYOUT   centred statement + portrait; bento grid of tiles; phone stacks to one column */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#000000);
+  --tile:light-dark(#f5f5f7,#161617);
+  --tile-2:light-dark(#ffffff,#1d1d1f);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --muted:light-dark(#6e6e73,#a1a1a6);
+  --line:light-dark(#d2d2d7,#333336);
+  --link:light-dark(#1f6b4a,#5fd39a);
+  --dark:light-dark(#1d1d1f,#f5f5f7);
+  --on-dark:light-dark(#f5f5f7,#1d1d1f);
+  --bar:light-dark(#d2d2d7,#3a3a3c);
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
 }
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--f-body);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:48px 48px}
-main{background:radial-gradient(900px 520px at 78% 8%,var(--glow),transparent 70%) no-repeat}
-html[data-lang="en"] [lang="es"], html:not([data-lang="en"]) [lang="en"]{display:none!important}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--spark);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);color:var(--olive);text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
-.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--f);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[data-lang=en] [lang=es],html:not([data-lang=en]) [lang=en]{display:none!important}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
 
-/* Top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--paper)}
-.top-in{display:flex;align-items:center;gap:20px;padding-block:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:40px;height:40px;flex:none}
-.logo span{font-family:var(--f-display);font-weight:600;color:var(--olive);font-size:1.05rem;letter-spacing:-.01em}
-nav.links{display:flex;gap:22px;margin-left:auto}
-nav.links a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500}
-nav.links a:hover{color:var(--olive)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
-.lang button{border:0;background:none;font:500 .75rem var(--f-mono);padding:6px 10px;color:var(--muted);cursor:pointer;letter-spacing:.06em}
-.lang button[aria-pressed="true"]{background:var(--olive);color:var(--on-olive)}
-@media (max-width:760px){nav.links{display:none}.lang{margin-left:auto}}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
+.mark{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:15px}
+.mark:hover{text-decoration:none}
+.mark svg{width:26px;height:26px;flex:none}
+.links{display:flex;gap:26px;margin-left:auto;font-size:13px}
+.links a{color:var(--ink);opacity:.8}
+.links a:hover{opacity:1;text-decoration:none}
+.lang{display:flex;gap:2px;font-size:12px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px var(--f);padding:6px 8px;border-radius:999px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--tile);color:var(--ink)}
+@media (max-width:700px){.links{display:none}.lang{margin-left:auto}}
 
-/* Hero */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:end;padding-block:56px 0}
-.hero-txt{padding-bottom:56px;min-width:0}
-.hero .kicker{color:var(--olive-2);display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.hero .kicker i{width:8px;height:8px;border-radius:50%;background:var(--spark);display:inline-block}
-.hero h1{font-size:clamp(3rem,8.4vw,6.4rem);line-height:.9;font-variation-settings:"opsz" 96}
-.hero h1 em{font-style:normal;color:var(--name);-webkit-text-stroke:0}
-.hero .role{font-family:var(--f-display);font-weight:600;font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--ink);margin:22px 0 14px;letter-spacing:-.01em}
-.hero p.lead{max-width:52ch;color:var(--muted);font-size:1.08rem;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 .95rem var(--f-body);padding:12px 20px;border-radius:999px;border:1.5px solid var(--olive);color:var(--olive);background:none;cursor:pointer}
-.btn.solid{background:var(--olive);color:var(--on-olive)}
-.btn:hover{transform:translateY(-1px)}
-.btn{transition:transform .15s ease}
-.hero-pic{position:relative;align-self:end;min-width:0}
-.arch{position:relative;background:var(--sage);border-radius:240px 240px 18px 18px;aspect-ratio:600/693;max-width:100%;overflow:hidden;outline:8px solid var(--sage);outline-offset:-1px;box-shadow:0 0 80px var(--glow)}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
-.tag-float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:500 .74rem/1.3 var(--f-mono);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.tag-float b{display:block;color:var(--olive);font-family:var(--f-display);font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
-.tf1{left:-16px;top:22%}
-.tf2{right:-14px;bottom:16%}
-@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}.hero-txt{padding-bottom:8px}.hero-pic{max-width:380px;margin-inline:auto;width:100%}.tf1{left:-6px}.tf2{right:-6px}}
+/* hero */
+.hero{text-align:center;padding-block:clamp(56px,9vw,104px) 0}
+.hero .who{font-size:clamp(19px,2.2vw,24px);font-weight:600;color:var(--muted);margin-bottom:6px}
+.hero h1{font-size:clamp(44px,8.6vw,96px);line-height:1.02}
+.hero .sub{font-size:clamp(19px,2.4vw,26px);line-height:1.3;color:var(--muted);max-width:34ch;margin:18px auto 0;font-weight:500}
+.ctas{display:flex;justify-content:center;gap:14px 30px;flex-wrap:wrap;margin-top:26px;font-size:19px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--dark);color:var(--on-dark);font-weight:500;font-size:17px}
+.pill:hover{text-decoration:none;opacity:.88}
+.more{display:inline-flex;align-items:center;min-height:44px}
+.more::after{content:" ›";margin-left:4px}
+.portrait{margin:clamp(40px,6vw,64px) auto 0;width:min(440px,100%);aspect-ratio:600/693;border-radius:32px;overflow:hidden;background:var(--tile)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes up{from{transform:translateY(18px)}to{transform:none}}
+.hero>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.05s}.hero>*:nth-child(3){animation-delay:.1s}.hero>*:nth-child(4){animation-delay:.15s}.hero>*:nth-child(5){animation-delay:.2s}
 
-/* Sections */
-section.sec{padding-block:88px 0}
-.sec-h{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:36px;align-items:baseline}
-.sec-h .mono{color:var(--olive-2);padding-top:8px;border-top:2px solid var(--olive)}
-.sec-h h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05}
-.sec-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
-.sec-body>.content{grid-column:2;min-width:0}
-@media (max-width:760px){.sec-h,.sec-body{grid-template-columns:1fr;gap:12px}.sec-body>.content{grid-column:1}}
+/* sections */
+.sec{padding-block:clamp(72px,10vw,128px) 0}
+.sec-h{text-align:center;max-width:760px;margin:0 auto clamp(36px,5vw,56px)}
+.sec-h h2{font-size:clamp(34px,5.4vw,56px);line-height:1.06}
+.sec-h p{color:var(--muted);font-size:clamp(17px,1.8vw,21px);margin-top:14px;line-height:1.4}
 
-/* About */
-.about p{font-size:1.12rem;max-width:62ch;margin:0 0 18px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
-.stat{background:var(--surface);padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.stat b{font-family:var(--f-display);font-weight:800;font-size:2.1rem;color:var(--spark);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.stat b small{font-size:1rem;color:var(--muted);font-weight:600}
-.stat span{color:var(--muted);font-size:.9rem;line-height:1.4}
-@media (max-width:640px){.stats{grid-template-columns:1fr}}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center}
+.fig b{display:block;font-size:clamp(46px,6.4vw,76px);line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{display:block;color:var(--muted);margin-top:12px;font-size:16px;line-height:1.35;max-width:22ch;margin-inline:auto}
+@media (max-width:640px){.figs{grid-template-columns:1fr;gap:40px}}
 
-/* Experience */
-.jobs{display:flex;flex-direction:column}
-.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding-block:24px;border-top:1px solid var(--line)}
-.job:last-child{border-bottom:1px solid var(--line)}
-.job h3{font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
-.job .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap;padding-top:6px}
-.job .org{grid-column:1/-1;color:var(--olive-2);font-weight:600;font-size:.95rem;margin-top:-2px}
-.job ul{grid-column:1/-1;margin:10px 0 0;padding-left:18px;color:var(--ink);max-width:70ch}
-.job li{margin-bottom:6px}
-.job li::marker{color:var(--sage)}
-.now{display:inline-block;font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--sage-soft);color:var(--olive);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:4px}
-@media (max-width:560px){.job{grid-template-columns:1fr}.job .when{padding-top:0}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{background:var(--tile);border-radius:28px;padding:clamp(26px,3.6vw,44px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.tile.wide{grid-column:1/-1}
+.tile.dark{background:var(--dark);color:var(--on-dark)}
+.tile.dark .k,.tile.dark p{color:color-mix(in srgb,var(--on-dark) 70%,transparent)}
+.tile .k{font-size:15px;font-weight:600;color:var(--muted)}
+.tile h3{font-size:clamp(26px,3.4vw,40px);line-height:1.08}
+.tile p{color:var(--muted);max-width:56ch}
+.tile .big{font-size:clamp(44px,6vw,72px);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tile.dark .tags span{border-color:color-mix(in srgb,var(--on-dark) 30%,transparent)}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cmp{display:grid;gap:18px}
+.cmp-row{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px;color:var(--muted)}
+.cmp-row b{font-size:clamp(28px,3.4vw,40px);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.track{height:14px;border-radius:7px;background:var(--bar);overflow:hidden}
+.track i{display:block;height:100%;border-radius:7px;background:var(--muted)}
+.track i.go{background:var(--link)}
+.flow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-weight:700;letter-spacing:-.04em}
+.flow s{font-size:clamp(32px,4vw,48px);opacity:.45;text-decoration-thickness:3px}
+.flow em{font-style:normal;font-size:clamp(20px,2.4vw,28px);opacity:.5}
+.flow b{font-size:clamp(48px,6.6vw,80px);line-height:1}
+@media (max-width:720px){.bento{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
 
-/* Case studies */
-.cases{display:flex;flex-direction:column;gap:18px}
-.case{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
-.case h3{font-size:1.45rem;line-height:1.15;margin-bottom:14px;letter-spacing:-.015em}
-.case dl{margin:0;display:grid;gap:12px}
-.case dt{font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--olive-2)}
-.case dd{margin:2px 0 0;font-size:.98rem}
-.case .metric{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
-.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-display);font-weight:800;color:var(--olive);font-variant-numeric:tabular-nums}
-.flow .from{font-size:2rem;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--spark);text-decoration-thickness:2px}
-.flow .arrow{font-family:var(--f-mono);font-weight:400;color:var(--spark)}
-.flow .to{font-size:3rem;line-height:1}
-.metric .big{font-family:var(--f-display);font-weight:800;color:var(--olive);font-size:2.8rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.metric p{margin:0;color:var(--muted);font-size:.92rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 .72rem var(--f-mono);padding:4px 9px;border-radius:6px;background:var(--sage-soft);color:var(--olive);border:1px solid var(--line);white-space:nowrap}
-.bar{height:10px;border-radius:5px;background:var(--slate);overflow:hidden;position:relative}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--sage);border-radius:5px}
-.bar i.after{background:var(--spark)}
-.barrow{display:grid;grid-template-columns:52px minmax(0,1fr) 54px;gap:10px;align-items:center;font:500 .75rem var(--f-mono);color:var(--muted)}
-.barrow b{color:var(--olive);text-align:right;font-variant-numeric:tabular-nums}
-.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.mini h3{font-size:1.15rem;letter-spacing:-.01em}
-.mini p{margin:0;color:var(--muted);font-size:.95rem}
-.mini .big{font-family:var(--f-display);font-weight:800;color:var(--olive);font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
-@media (max-width:760px){.case{grid-template-columns:1fr;padding:22px}.case .metric{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.minis{grid-template-columns:1fr}}
+/* apps */
+.app{background:var(--tile);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.app+.app{margin-top:20px}
+.app .txt{padding:clamp(26px,3.6vw,48px);display:flex;flex-direction:column;gap:14px}
+.app h3{font-size:clamp(30px,3.8vw,44px);line-height:1.05}
+.app p{color:var(--muted)}
+.app ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.app li{padding-left:22px;position:relative}
+.app li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--link)}
+.app .shot{align-self:stretch;padding:clamp(20px,3vw,36px) 0 clamp(20px,3vw,36px) clamp(8px,1vw,12px);display:flex;align-items:center}
+.app .shot img{width:100%;border-radius:14px 0 0 14px;display:block;box-shadow:0 18px 50px rgba(0,0,0,.14);border:1px solid var(--line);border-right:0}
+.app.rev{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.app.rev .shot{order:-1;padding:clamp(20px,3vw,36px) clamp(8px,1vw,12px) clamp(20px,3vw,36px) 0}
+.app.rev .shot img{border-radius:0 14px 14px 0;border-right:1px solid var(--line);border-left:0}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--link)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+@media (max-width:760px){.app,.app.rev{grid-template-columns:1fr}.app.rev .shot{order:0}.app .shot,.app.rev .shot{padding:0 0 0 22px}.app.rev .shot{padding:0 22px 0 0}}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.mini{background:var(--tile);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.mini h4{margin:0;font-size:19px;letter-spacing:-.015em}
+.mini p{color:var(--muted);font-size:15px;line-height:1.45}
+@media (max-width:760px){.minis{grid-template-columns:1fr}}
 
-/* Products */
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.prod{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-width:0}
-.prod .shot{aspect-ratio:16/10;max-width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
-.prod .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
-.prod .shot.pic{border-bottom:1px solid var(--line)}
-.prod.q .shot{background:var(--slate)}
-.prod.s .shot{background:linear-gradient(160deg,var(--sage),var(--paper-2))}
-.prod .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.prod h3{font-size:1.5rem;letter-spacing:-.015em}
-.prod p{margin:0;color:var(--muted)}
-.prod ul{margin:0;padding-left:18px;font-size:.94rem}
-.prod li{margin-bottom:4px}
-.prod li::marker{color:var(--sage)}
-.ui{width:78%;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:12px;display:flex;flex-direction:column;gap:8px}
-.ui .uib{display:flex;gap:6px;align-items:center}
-.ui .uib i{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.ui .uib span{margin-left:auto;font:500 .62rem var(--f-mono);color:var(--muted)}
-.ui .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.ui .k{background:var(--surface);border-radius:6px;padding:7px}
-.ui .k s{display:block;height:5px;width:60%;background:var(--line);border-radius:3px;text-decoration:none}
-.ui .k b{display:block;height:9px;width:80%;background:var(--olive);border-radius:3px;margin-top:6px;opacity:.85}
-.ui .ln{height:7px;border-radius:3px;background:var(--paper-2)}
-.ui .ln.a{width:90%}.ui .ln.b{width:72%}.ui .ln.c{width:84%}
-.ui .tags{display:flex;gap:5px}
-.ui .tags em{font-style:normal;font:500 .58rem var(--f-mono);padding:3px 6px;border-radius:4px;background:var(--sage-soft);color:var(--olive)}
-.prod .brand-w{position:absolute;left:16px;top:14px;font:500 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--olive);opacity:.85}
-.prod.s .brand-w{color:var(--olive)}
-@media (max-width:760px){.products{grid-template-columns:1fr}}
-.others{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.other{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.other h4{margin:0;font-family:var(--f-display);font-weight:600;color:var(--olive);font-size:1.05rem}
-.other p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
-@media (max-width:760px){.others{grid-template-columns:1fr}}
+/* experience + education */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding-block:28px;border-bottom:1px solid var(--line)}
+.row .when{color:var(--muted);font-size:15px;padding-top:6px;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.row .org{color:var(--muted);font-weight:500;margin-top:2px}
+.row p.d{margin-top:10px;max-width:62ch}
+.now{font-size:12px;font-weight:600;color:var(--link);margin-left:10px;vertical-align:4px}
+@media (max-width:600px){.row{grid-template-columns:1fr}.row .when{padding-top:0}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cert{background:var(--dark);color:var(--on-dark);border-radius:28px;padding:clamp(26px,3.6vw,40px);display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.cert svg{width:44px;height:44px}
+.cert h3{font-size:clamp(24px,2.8vw,32px);line-height:1.1}
+.cert p{opacity:.7}
+.edu{background:var(--tile);border-radius:28px;padding:clamp(26px,3.6vw,40px)}
+.edu ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.edu b{font-weight:600}
+.edu small{color:var(--muted);font-size:14px;grid-column:1}
+.edu .y{color:var(--muted);font-size:14px;grid-column:2;grid-row:1/3;align-self:center;white-space:nowrap}
+.edu .y.go{color:var(--link);font-weight:600}
+.stack{grid-column:1/-1;background:var(--tile);border-radius:28px;padding:clamp(26px,3.6vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stack h4{margin:0 0 8px;font-size:15px;color:var(--muted);font-weight:600}
+.stack p{font-size:16px;line-height:1.5}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Skills / education */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-@media (max-width:760px){.two{grid-template-columns:1fr;gap:28px}}
-.stack{display:flex;flex-direction:column}
-.stack-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding-block:14px;border-top:1px solid var(--line);align-items:baseline}
-.stack-row:last-child{border-bottom:1px solid var(--line)}
-.stack-row .mono{color:var(--olive-2);font-size:.72rem}
-.stack-row .chips{gap:6px}
-.cert{display:flex;gap:16px;align-items:center;background:var(--paper-2);color:var(--ink);border:1px solid var(--sage);border-radius:16px;padding:20px 22px;margin-bottom:18px}
-.cert svg{width:52px;height:52px;flex:none}
-.cert b{font-family:var(--f-display);font-size:1.2rem;display:block;line-height:1.2}
-.cert span{font-size:.88rem;opacity:.85}
-.edu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:14px;border-top:1px solid var(--line)}
-.edu li:last-child{border-bottom:1px solid var(--line)}
-.edu b{font-weight:600;color:var(--ink)}
-.edu small{grid-column:1;color:var(--muted);font-size:.88rem}
-.edu .when{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);grid-row:1/3;grid-column:2;align-self:center}
-.edu .when.go{color:var(--olive);background:var(--sage-soft);padding:3px 8px;border-radius:999px;align-self:center}
-.minor{margin-top:16px;color:var(--muted);font-size:.9rem}
-
-/* Contact */
-.contact{margin-top:96px;background:var(--paper-2);color:var(--ink);border-top:1px solid var(--sage);border-radius:28px 28px 0 0}
-.contact-in{padding-block:64px 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-.contact h2{color:var(--olive);font-size:clamp(2.2rem,5.4vw,4rem);line-height:.98}
-.contact h2 em{font-style:normal;color:var(--spark)}
-.contact p{opacity:.85;max-width:44ch;margin:16px 0 0}
-.clist{display:flex;flex-direction:column;gap:10px}
-.crow{display:flex;align-items:center;gap:12px;border:1px solid var(--sage);border-radius:12px;padding:12px 14px;min-width:0}
-.crow .mono{opacity:.7;font-size:.68rem;width:72px;flex:none}
-.crow a,.crow output{color:var(--ink);text-decoration:none;font-weight:500;overflow-wrap:anywhere;flex:1;min-width:0;user-select:all}
-.crow a:hover{text-decoration:underline}
-.copy{border:0;background:var(--spark);color:var(--on-olive);font:600 .75rem var(--f-body);padding:6px 10px;border-radius:999px;cursor:pointer;flex:none}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px 28px;border-top:1px solid var(--line);font:500 .72rem var(--f-mono);letter-spacing:.06em;opacity:.7}
-@media (max-width:760px){.contact-in{grid-template-columns:1fr}}
-
-/* load-in */
-@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
-.hero-txt>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.hero-txt>*:nth-child(2){animation-delay:.06s}.hero-txt>*:nth-child(3){animation-delay:.12s}.hero-txt>*:nth-child(4){animation-delay:.18s}.hero-txt>*:nth-child(5){animation-delay:.24s}
+/* contact */
+.contact{text-align:center;padding-block:clamp(88px,12vw,150px) clamp(64px,8vw,96px)}
+.contact h2{font-size:clamp(48px,9vw,104px);line-height:1}
+.contact p{color:var(--muted);font-size:clamp(18px,2vw,22px);margin:18px auto 0;max-width:36ch}
+.mail{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:var(--tile);border-radius:999px;padding:8px 8px 8px 22px;max-width:100%}
+.mail output{font-size:clamp(16px,2vw,19px);font-weight:500;overflow-wrap:anywhere;user-select:all}
+.mail button{border:0;background:var(--dark);color:var(--on-dark);font:500 15px var(--f);border-radius:999px;padding:0 18px;min-height:40px;cursor:pointer}
+.social{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:17px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:18px 24px}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="logo" href="#inicio" aria-label="Diana Rosero, inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="18" fill="var(--olive)"/>
-        <text x="11" y="44" font-family="Bricolage Grotesque, Arial Narrow, sans-serif" font-weight="800" font-size="34" letter-spacing="-2" fill="var(--paper)">dr</text>
-        <circle cx="50" cy="40.5" r="4" fill="var(--sage)"/>
-        <path d="M14 52h22" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span>Diana Rosero</span>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Diana Rosero">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor"/><text x="12" y="43" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-weight="700" font-size="31" letter-spacing="-1.5" fill="var(--bg)">dr</text><circle cx="49" cy="39.5" r="3.6" fill="var(--link)"/></svg>
+      Diana Rosero
     </a>
     <nav class="links" aria-label="Secciones">
-      <a href="#sobre-mi"><span lang="es">Perfil</span><span lang="en">Profile</span></a>
+      <a href="#trabajo"><span lang="es">Trabajo</span><span lang="en">Work</span></a>
+      <a href="#apps"><span lang="es">Apps</span><span lang="en">Apps</span></a>
       <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
-      <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
       <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Language">
@@ -242,276 +198,207 @@ section.sec{padding-block:88px 0}
   </div>
 </header>
 
-<main id="inicio">
-  <div class="wrap hero">
-    <div class="hero-txt">
-      <div class="kicker mono"><i></i><span lang="es">Pasto, Colombia · disponible para proyectos part-time</span><span lang="en">Pasto, Colombia · open to part-time work</span></div>
-      <h1>Diana<br><em>Rosero</em></h1>
-      <p class="role"><span lang="es">Ingeniera de Datos</span><span lang="en">Data Engineer</span> · SQL, Python, Teradata, GCP</p>
-      <p class="lead">
-        <span lang="es">Convierto datos desordenados en información en la que el negocio puede confiar: modelos de datos, procesos ETL, auditoría de calidad y agentes de IA que acercan el SQL a quien no programa.</span>
-        <span lang="en">I turn messy data into information the business can trust: data models, ETL pipelines, data-quality audits and AI agents that bring SQL to people who don't code.</span>
-      </p>
-      <div class="cta">
-        <a class="btn solid" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span> →</a>
-        <a class="btn" href="#contacto"><span lang="es">Contactarme</span><span lang="en">Get in touch</span></a>
-      </div>
+<main id="top">
+  <section class="wrap hero">
+    <p class="who">Diana Rosero</p>
+    <h1><span lang="es">Ingeniera de Datos.</span><span lang="en">Data Engineer.</span></h1>
+    <p class="sub"><span lang="es">Datos confiables para decidir mejor. SQL, Python, Google Cloud e IA aplicada.</span><span lang="en">Reliable data for better decisions. SQL, Python, Google Cloud and applied AI.</span></p>
+    <div class="ctas">
+      <a class="pill" href="#trabajo"><span lang="es">Ver mi trabajo</span><span lang="en">See my work</span></a>
+      <a class="more" href="#contacto"><span lang="es">Hablemos</span><span lang="en">Let's talk</span></a>
     </div>
-    <div class="hero-pic">
-      <div class="arch"><img src="assets/diana-rosero.webp" alt="Diana Rosero sonriendo, con chaqueta de cuero negra" width="600" height="693"></div>
-      <div class="tag-float tf1"><b>99,5%</b><span lang="es">cobertura de datos</span><span lang="en">data coverage</span></div>
-      <div class="tag-float tf2"><b>GCP</b>Professional<br>Data Engineer</div>
-    </div>
-  </div>
-
-  <!-- Perfil -->
-  <section class="sec wrap" id="sobre-mi">
-    <div class="sec-h"><span class="mono"><span lang="es">Perfil</span><span lang="en">Profile</span></span>
-      <h2><span lang="es">De la planta de producción al data warehouse.</span><span lang="en">From the shop floor to the data warehouse.</span></h2></div>
-    <div class="sec-body"><div class="content about">
-      <p lang="es">Soy ingeniera industrial e ingeniera de software, y estoy terminando una maestría en Ciencia de Datos para Negocios. Empecé automatizando inventarios y finanzas con Excel y VBA en una empresa de aceros; hoy diseño modelos de datos y procesos ETL en Teradata para clientes del sector salud.</p>
-      <p lang="en">I'm an industrial engineer and software engineer, finishing a master's in Data Science for Business. I started by automating inventory and finance with Excel and VBA at a steel company; today I design data models and ETL processes in Teradata for healthcare clients.</p>
-      <p lang="es">Lo que más disfruto es traducir una pregunta del negocio a una pregunta de datos, encontrar dónde se rompe la lógica y dejar la información lista para decidir.</p>
-      <p lang="en">What I enjoy most is translating a business question into a data question, finding where the logic breaks, and leaving the information ready for decisions.</p>
-      <div class="stats">
-        <div class="stat"><b>~2,5 M</b><span lang="es">registros auditados y reclasificados en Teradata</span><span lang="en">records audited and reclassified in Teradata</span></div>
-        <div class="stat"><b>+30.000</b><span lang="es">casos adicionales correctamente clasificados</span><span lang="en">additional cases correctly classified</span></div>
-        <div class="stat"><b>700 k</b><span lang="es">registros de correo procesados con Python para un dashboard</span><span lang="en">email records processed in Python for a dashboard</span></div>
-      </div>
-    </div></div>
+    <div class="portrait"><img src="assets/diana-rosero.webp" alt="Diana Rosero de perfil, con blazer lila, chaleco negro, camisa blanca y corbata" width="600" height="693"></div>
   </section>
 
-  <!-- Experiencia -->
-  <section class="sec wrap" id="experiencia">
-    <div class="sec-h"><span class="mono"><span lang="es">Experiencia</span><span lang="en">Experience</span></span>
-      <h2><span lang="es">Dónde he trabajado</span><span lang="en">Where I've worked</span></h2></div>
-    <div class="sec-body"><div class="content jobs">
-      <article class="job">
-        <h3><span lang="es">Ingeniera de Datos</span><span lang="en">Data Engineer</span><span class="now"><span lang="es">Actual</span><span lang="en">Current</span></span></h3>
-        <span class="when"><span lang="es">dic 2025 – hoy</span><span lang="en">Dec 2025 – now</span></span>
-        <span class="org">Lovelytics LATAM</span>
-        <ul lang="es">
-          <li>Diseño modelos de datos y procesos automáticos de recolección con buena calidad de datos para los usuarios de negocio.</li>
-          <li>Integración en Data Warehouse y Data Lake con herramientas on-premise y cloud.</li>
-          <li>Traduzco problemas de negocio a problemas de datos y capacito a usuarios finales en el uso de la información.</li>
-        </ul>
-        <ul lang="en">
-          <li>Design data models and automated collection processes with strong data quality for business users.</li>
-          <li>Data Warehouse and Data Lake integration with on-premise and cloud tools.</li>
-          <li>Translate business problems into data problems and train end users to use information as an asset.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <h3><span lang="es">Practicante de Analítica de Datos</span><span lang="en">Data Analytics Intern</span></h3>
-        <span class="when"><span lang="es">dic 2024 – dic 2025</span><span lang="en">Dec 2024 – Dec 2025</span></span>
-        <span class="org">SURA · TID</span>
-        <ul lang="es">
-          <li>Scripts en Python para procesar y analizar más de 700.000 registros de correo corporativo.</li>
-          <li>Automatización de procesos ETL y consultas SQL complejas.</li>
-          <li>Dashboards en Power BI para decisiones de arquitectura digital y un micrositio interno para la Coordinación Estratégica de Datos.</li>
-        </ul>
-        <ul lang="en">
-          <li>Python scripts to process and analyze 700,000+ corporate email records.</li>
-          <li>ETL automation and complex SQL queries.</li>
-          <li>Power BI dashboards for digital-architecture decisions and an internal microsite for the Data Strategy team.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <h3><span lang="es">Ingeniera Industrial</span><span lang="en">Industrial Engineer</span></h3>
-        <span class="when"><span lang="es">jul 2021 – jun 2025</span><span lang="en">Jul 2021 – Jun 2025</span></span>
-        <span class="org">Maquicarmo y BM Aceros</span>
-        <ul lang="es">
-          <li>Automatización de procesos financieros y de inventario con Excel y VBA.</li>
-          <li>Programación de máquinas CNC (plasma y oxicorte) y control de producción.</li>
-          <li>Desarrollo del aplicativo web institucional con React y Tailwind CSS.</li>
-        </ul>
-        <ul lang="en">
-          <li>Automated finance and inventory processes with Excel and VBA.</li>
-          <li>Programmed CNC machines (plasma and oxy-fuel cutting) and managed production control.</li>
-          <li>Built the company's web app with React and Tailwind CSS.</li>
-        </ul>
-      </article>
-    </div></div>
+  <section class="wrap sec" aria-labelledby="cifras-h">
+    <div class="sec-h">
+      <h2 id="cifras-h"><span lang="es">Resultados que se pueden medir.</span><span lang="en">Results you can measure.</span></h2>
+    </div>
+    <div class="figs">
+      <div class="fig"><b>99,5%</b><span lang="es">cobertura de datos, desde 49,6%, tras corregir un algoritmo en SQL</span><span lang="en">data coverage, up from 49.6%, after fixing a SQL algorithm</span></div>
+      <div class="fig"><b>2,5 M</b><span lang="es">registros auditados y reclasificados en Teradata</span><span lang="en">records audited and reclassified in Teradata</span></div>
+      <div class="fig"><b>700 k</b><span lang="es">registros de correo procesados con Python para un dashboard</span><span lang="en">email records processed in Python for a dashboard</span></div>
+    </div>
   </section>
 
-  <!-- Proyectos de datos -->
-  <section class="sec wrap" id="proyectos">
-    <div class="sec-h"><span class="mono"><span lang="es">Datos e IA</span><span lang="en">Data &amp; AI</span></span>
-      <h2><span lang="es">Proyectos de ingeniería de datos</span><span lang="en">Data engineering work</span></h2></div>
-    <div class="sec-body"><div class="content cases">
-      <article class="case">
-        <div>
-          <h3><span lang="es">Auditoría y corrección de un algoritmo de clasificación en SQL</span><span lang="en">Auditing and fixing a SQL classification algorithm</span></h3>
-          <dl>
-            <div><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd lang="es">La lógica de cruce entre fuentes descartaba cerca de la mitad de los registros válidos y dejaba casos sin clasificar.</dd><dd lang="en">The cross-source join logic dropped about half of the valid records, leaving cases unclassified.</dd></div>
-            <div><dt><span lang="es">Solución</span><span lang="en">Solution</span></dt><dd lang="es">Revisión del código en Teradata, corrección de 4 errores de lógica, validación contra las tablas fuente y réplica en 11 cortes mensuales.</dd><dd lang="en">Reviewed the Teradata code, fixed 4 logic errors, validated against source tables and replicated across 11 monthly cuts.</dd></div>
-          </dl>
-          <div class="chips" style="margin-top:16px"><span class="chip">Teradata SQL</span><span class="chip">Data quality</span><span class="chip">Salud · Health</span></div>
-        </div>
-        <div class="metric">
-          <span class="mono" style="color:var(--olive-2)"><span lang="es">Cobertura de datos</span><span lang="en">Data coverage</span></span>
-          <div class="barrow"><span lang="es">Antes</span><span lang="en">Before</span><div class="bar"><i style="width:49.6%"></i></div><b>49,6%</b></div>
-          <div class="barrow"><span lang="es">Después</span><span lang="en">After</span><div class="bar"><i class="after" style="width:99.5%"></i></div><b>99,5%</b></div>
-          <p lang="es">~2,5 M registros y más de 30.000 casos adicionales correctamente clasificados.</p>
-          <p lang="en">~2.5 M records and 30,000+ additional cases correctly classified.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <h3><span lang="es">Agente de IA para consultas de datos en Microsoft Teams</span><span lang="en">AI agent for data queries in Microsoft Teams</span></h3>
-          <dl>
-            <div><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd lang="es">Los usuarios de negocio dependían del equipo técnico para ejecutar y adaptar un proceso de 13 consultas SQL.</dd><dd lang="en">Business users depended on the tech team to run and adapt a 13-query SQL process.</dd></div>
-            <div><dt><span lang="es">Solución</span><span lang="en">Solution</span></dt><dd lang="es">Motor de plantillas SQL parametrizado y un agente conversacional que entiende la solicitud en lenguaje natural, pide los datos faltantes, valida y genera el SQL. Es también la base de mi tesis de maestría (Text-to-SQL).</dd><dd lang="en">A parameterized SQL template engine plus a conversational agent that understands natural-language requests, asks for missing inputs, validates and generates the SQL. It's also the basis of my master's thesis (Text-to-SQL).</dd></div>
-          </dl>
-          <div class="chips" style="margin-top:16px"><span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">Azure Bot</span><span class="chip">LLMs</span></div>
-        </div>
-        <div class="metric">
-          <span class="mono" style="color:var(--olive-2)"><span lang="es">Piloto</span><span lang="en">Pilot</span></span>
-          <div class="flow"><span class="from">13 SQL</span><span class="arrow">→</span><span class="to">1 chat</span></div>
-          <p lang="es">El usuario pide el dato en sus palabras; el agente arma y valida la consulta.</p>
-          <p lang="en">Users ask in their own words; the agent builds and validates the query.</p>
+  <section class="wrap sec" id="trabajo" aria-labelledby="trabajo-h">
+    <div class="sec-h">
+      <h2 id="trabajo-h"><span lang="es">Ingeniería de datos e IA.</span><span lang="en">Data engineering and AI.</span></h2>
+      <p lang="es">Proyectos reales del sector salud. Sin nombres de clientes.</p>
+      <p lang="en">Real healthcare projects. Client names withheld.</p>
+    </div>
+    <div class="bento">
+      <article class="tile wide">
+        <div class="split">
+          <div style="display:grid;gap:14px">
+            <span class="k"><span lang="es">Calidad de datos</span><span lang="en">Data quality</span></span>
+            <h3><span lang="es">Un algoritmo que dejaba la mitad de los casos por fuera.</span><span lang="en">An algorithm that left half the cases out.</span></h3>
+            <p lang="es">Revisé el código en Teradata, corregí 4 errores de lógica en el cruce de fuentes, validé contra las tablas originales y repliqué la corrección en 11 cortes mensuales. Más de 30.000 casos adicionales quedaron bien clasificados.</p>
+            <p lang="en">I reviewed the Teradata code, fixed 4 logic errors in the source joins, validated against the original tables and replicated the fix across 11 monthly cuts. Over 30,000 additional cases were correctly classified.</p>
+            <div class="tags"><span>Teradata SQL</span><span>Data quality</span><span lang="es">Salud</span><span lang="en">Healthcare</span></div>
+          </div>
+          <div class="cmp" role="img" aria-label="Cobertura de datos: antes 49,6 %, después 99,5 %">
+            <div class="cmp-row"><span lang="es">Antes</span><span lang="en">Before</span><div class="track"><i style="width:49.6%"></i></div><b>49,6%</b></div>
+            <div class="cmp-row"><span lang="es">Después</span><span lang="en">After</span><div class="track"><i class="go" style="width:99.5%"></i></div><b>99,5%</b></div>
+          </div>
         </div>
       </article>
 
-      <div class="minis">
-        <article class="mini">
+      <article class="tile dark">
+        <span class="k"><span lang="es">Agente de IA · Microsoft Teams</span><span lang="en">AI agent · Microsoft Teams</span></span>
+        <div class="flow"><s>13 SQL</s><em>→</em><b>1 chat</b></div>
+        <p lang="es">Un agente conversacional que entiende la solicitud en lenguaje natural, pide los datos que faltan, valida y genera el SQL. Es también la base de mi tesis de maestría.</p>
+        <p lang="en">A conversational agent that understands natural-language requests, asks for missing inputs, validates and generates the SQL. It's also the basis of my master's thesis.</p>
+        <div class="tags"><span>Python</span><span>LangGraph</span><span>FastAPI</span><span>Azure Bot</span><span>LLMs</span></div>
+      </article>
+
+      <div style="display:grid;gap:20px">
+        <article class="tile">
           <span class="big">1,18 M</span>
-          <h3><span lang="es">Dataset para modelo predictivo</span><span lang="en">Training set for a predictive model</span></h3>
-          <p lang="es">Conjunto de entrenamiento con diseño de casos y controles, y corrección del código heredado que dejaba vacía la variable objetivo.</p>
-          <p lang="en">Case-control training set, plus fixes to legacy code that left the target variable empty.</p>
+          <h3 style="font-size:22px"><span lang="es">Dataset para un modelo predictivo</span><span lang="en">Training set for a predictive model</span></h3>
+          <p lang="es">Diseño de casos y controles, y corrección del código heredado que dejaba vacía la variable objetivo.</p>
+          <p lang="en">Case-control design, plus fixes to legacy code that left the target variable empty.</p>
         </article>
-        <article class="mini">
-          <span class="big">70+ · 968 k</span>
-          <h3><span lang="es">ETL de integración con sistema externo</span><span lang="en">ETL integration with an external system</span></h3>
-          <p lang="es">Extracción, transformación y carga de más de 70 variables desde varias fuentes para ~968 mil registros, listo para envío automático.</p>
-          <p lang="en">Extract, transform and load of 70+ variables from several sources for ~968k records, ready for automated delivery.</p>
+        <article class="tile">
+          <span class="big">968 k</span>
+          <h3 style="font-size:22px"><span lang="es">ETL de integración</span><span lang="en">Integration ETL</span></h3>
+          <p lang="es">Más de 70 variables desde varias fuentes, listas para envío automático a un sistema externo.</p>
+          <p lang="en">70+ variables from several sources, ready for automated delivery to an external system.</p>
         </article>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <!-- Productos -->
-  <section class="sec wrap" id="apps">
-    <div class="sec-h"><span class="mono"><span lang="es">Desarrollo</span><span lang="en">Builds</span></span>
-      <h2><span lang="es">Aplicaciones para negocios reales</span><span lang="en">Apps for real businesses</span></h2></div>
-    <div class="sec-body"><div class="content">
-      <div class="products">
-        <article class="prod q">
-          <div class="shot pic"><img src="assets/quinta-avenida.webp" alt="Pantalla de inventario de Quinta Avenida con prendas, tallas y unidades disponibles" loading="lazy"></div>
-          <div class="body">
-            <h3>Quinta Avenida</h3>
-            <p lang="es">Sistema de control de almacén y ventas para la tienda de ropa Quinta Avenida, en producción en Railway.</p>
-            <p lang="en">Warehouse and sales system for the Quinta Avenida clothing store, running in production on Railway.</p>
-            <ul lang="es">
-              <li>Inventario por referencia (SKU) con variantes de color y talla</li>
-              <li>Unidades disponibles por prenda y precios</li>
-              <li>Módulo de ventas, clientes y caja</li>
-              <li>Reportes del negocio</li>
-            </ul>
-            <ul lang="en">
-              <li>Inventory by SKU with color and size variants</li>
-              <li>Available units and prices per garment</li>
-              <li>Sales, customers and cash register modules</li>
-              <li>Business reports</li>
-            </ul>
-          </div>
-        </article>
-        <article class="prod s">
-          <div class="shot pic"><img src="assets/sbelta.webp" alt="Pantalla de agenda de Sbelta con citas de la semana y pendientes" loading="lazy"></div>
-          <div class="body">
-            <h3>Sbelta</h3>
-            <p lang="es">Sistema completo de gestión para un spa, en producción en Railway y usado por la dueña y su equipo en el día a día.</p>
-            <p lang="en">A full management system for a spa, running in production on Railway and used daily by the owner and her team.</p>
-            <ul lang="es">
-              <li>Agenda, fichas de clientas y planes por sesiones</li>
-              <li>Caja diaria con cierres, gastos y saldos por medio de pago</li>
-              <li>Inventario con alertas de stock y vencimiento</li>
-              <li>Recordatorios por WhatsApp y correo, roles y reportes</li>
-            </ul>
-            <ul lang="en">
-              <li>Scheduling, client records and session packages</li>
-              <li>Daily cash register with closings, expenses and balances by payment method</li>
-              <li>Inventory with low-stock and expiry alerts</li>
-              <li>WhatsApp and email reminders, roles and reports</li>
-            </ul>
-          </div>
-        </article>
+  <section class="wrap sec" id="apps" aria-labelledby="apps-h">
+    <div class="sec-h">
+      <h2 id="apps-h"><span lang="es">Software para negocios reales.</span><span lang="en">Software for real businesses.</span></h2>
+      <p lang="es">Diseñado, construido y en uso todos los días.</p>
+      <p lang="en">Designed, built and used every day.</p>
+    </div>
+
+    <article class="app">
+      <div class="txt">
+        <span class="live"><span lang="es">En producción</span><span lang="en">In production</span></span>
+        <h3>Quinta Avenida</h3>
+        <p lang="es">Control de almacén y ventas para una tienda de ropa.</p>
+        <p lang="en">Warehouse and sales control for a clothing store.</p>
+        <ul lang="es"><li>Inventario por referencia, color y talla</li><li>Unidades disponibles y precios por prenda</li><li>Ventas, clientes y caja</li><li>Reportes del negocio</li></ul>
+        <ul lang="en"><li>Inventory by SKU, color and size</li><li>Available units and prices per garment</li><li>Sales, customers and cash register</li><li>Business reports</li></ul>
       </div>
-      <div class="others">
-        <div class="other"><h4>CoachFit</h4><p lang="es">App móvil para registrar entrenamientos de natación, con gráficas de progreso y mensajes motivacionales generados por IA.</p><p lang="en">Mobile app to log swim workouts, with progress charts and AI-generated motivational messages.</p></div>
-        <div class="other"><h4><span lang="es">Asistente IA para fracturas</span><span lang="en">AI fracture assistant</span></h4><p lang="es">Carga de radiografías y un agente de IA que da recomendaciones preventivas antes de la consulta médica.</p><p lang="en">X-ray upload and an AI agent that gives preventive guidance before a doctor's visit.</p></div>
-        <div class="other"><h4>Keysafe</h4><p lang="es">Aplicativo web para guardar contraseñas de forma segura.</p><p lang="en">Web app for storing passwords securely.</p></div>
+      <div class="shot"><img src="assets/quinta-avenida.webp" alt="Pantalla de inventario de Quinta Avenida con prendas, tallas, precios y unidades disponibles" width="1100" height="571"></div>
+    </article>
+
+    <article class="app rev">
+      <div class="shot"><img src="assets/sbelta.webp" alt="Pantalla de agenda de Sbelta con la semana, indicadores del día y pendientes" width="1100" height="541"></div>
+      <div class="txt">
+        <span class="live"><span lang="es">En producción</span><span lang="en">In production</span></span>
+        <h3>Sbelta</h3>
+        <p lang="es">Gestión completa de un spa, usada por la dueña y su equipo.</p>
+        <p lang="en">Complete spa management, used by the owner and her team.</p>
+        <ul lang="es"><li>Agenda, clientas y planes por sesiones</li><li>Caja diaria, cierres y gastos</li><li>Inventario con alertas de vencimiento</li><li>Recordatorios por WhatsApp y correo</li></ul>
+        <ul lang="en"><li>Scheduling, clients and session packages</li><li>Daily cash register, closings and expenses</li><li>Inventory with expiry alerts</li><li>WhatsApp and email reminders</li></ul>
       </div>
-    </div></div>
+    </article>
+
+    <div class="minis">
+      <article class="mini"><h4>CoachFit</h4><p lang="es">App móvil de entrenamientos de natación con gráficas de progreso y mensajes generados por IA.</p><p lang="en">Mobile swim-training app with progress charts and AI-generated messages.</p></article>
+      <article class="mini"><h4><span lang="es">Asistente de fracturas</span><span lang="en">Fracture assistant</span></h4><p lang="es">Carga de radiografías y un agente de IA con recomendaciones preventivas antes de la consulta.</p><p lang="en">X-ray upload and an AI agent with preventive guidance before a doctor's visit.</p></article>
+      <article class="mini"><h4>Keysafe</h4><p lang="es">Aplicativo web para guardar contraseñas de forma segura.</p><p lang="en">Web app for storing passwords securely.</p></article>
+    </div>
   </section>
 
-  <!-- Habilidades y formación -->
-  <section class="sec wrap" id="formacion">
-    <div class="sec-h"><span class="mono"><span lang="es">Stack y formación</span><span lang="en">Stack &amp; education</span></span>
-      <h2><span lang="es">Herramientas y estudios</span><span lang="en">Tools and education</span></h2></div>
-    <div class="sec-body"><div class="content two">
-      <div class="stack">
-        <div class="stack-row"><span class="mono"><span lang="es">Datos</span><span lang="en">Data</span></span><div class="chips"><span class="chip">SQL · Teradata</span><span class="chip">ETL / ELT</span><span class="chip">Data quality</span><span class="chip">Databricks SQL</span></div></div>
-        <div class="stack-row"><span class="mono">Cloud</span><div class="chips"><span class="chip">Google Cloud</span><span class="chip">Azure Bot</span><span class="chip">FastAPI</span></div></div>
-        <div class="stack-row"><span class="mono"><span lang="es">IA</span><span lang="en">AI</span></span><div class="chips"><span class="chip">LLMs</span><span class="chip">LangGraph</span><span class="chip">Text-to-SQL</span></div></div>
-        <div class="stack-row"><span class="mono"><span lang="es">Código</span><span lang="en">Code</span></span><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">React</span></div></div>
-        <div class="stack-row"><span class="mono">BI</span><div class="chips"><span class="chip">Power BI</span><span class="chip">Excel / VBA</span></div></div>
-        <div class="stack-row"><span class="mono"><span lang="es">Idiomas</span><span lang="en">Languages</span></span><div class="chips"><span class="chip"><span lang="es">Español nativo</span><span lang="en">Spanish, native</span></span><span class="chip"><span lang="es">Inglés B1</span><span lang="en">English B1</span></span></div></div>
-      </div>
-      <div>
-        <div class="cert">
-          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M16 27l7 7 14-15" fill="none" stroke="var(--spark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>Google Cloud Professional Data Engineer</b><span lang="es">Certificación profesional</span><span lang="en">Professional certification</span></div>
+  <section class="wrap sec" id="experiencia" aria-labelledby="exp-h">
+    <div class="sec-h"><h2 id="exp-h"><span lang="es">Experiencia.</span><span lang="en">Experience.</span></h2></div>
+    <div class="rows">
+      <article class="row">
+        <span class="when"><span lang="es">dic 2025 – hoy</span><span lang="en">Dec 2025 – now</span></span>
+        <div>
+          <h3><span lang="es">Ingeniera de Datos</span><span lang="en">Data Engineer</span><span class="now"><span lang="es">Actual</span><span lang="en">Current</span></span></h3>
+          <p class="org">Lovelytics LATAM</p>
+          <p class="d" lang="es">Modelos de datos y procesos automáticos de recolección para usuarios de negocio, integrando Data Warehouse y Data Lake con herramientas on-premise y cloud.</p>
+          <p class="d" lang="en">Data models and automated collection processes for business users, integrating Data Warehouse and Data Lake with on-premise and cloud tools.</p>
         </div>
-        <ul class="edu">
-          <li><b><span lang="es">Maestría en Ciencia de Datos para Negocios</span><span lang="en">MSc in Data Science for Business</span></b><small>Centro Europeo de Posgrados · Big Data &amp; Business Analytics</small><span class="when go"><span lang="es">En curso</span><span lang="en">In progress</span></span></li>
-          <li><b><span lang="es">Ingeniería de Software</span><span lang="en">Software Engineering</span></b><small>Universidad Cooperativa de Colombia</small><span class="when">2025</span></li>
-          <li><b><span lang="es">Ingeniería Industrial</span><span lang="en">Industrial Engineering</span></b><small>Universidad Cooperativa de Colombia</small><span class="when">2020</span></li>
+      </article>
+      <article class="row">
+        <span class="when"><span lang="es">dic 2024 – dic 2025</span><span lang="en">Dec 2024 – Dec 2025</span></span>
+        <div>
+          <h3><span lang="es">Practicante de Analítica de Datos</span><span lang="en">Data Analytics Intern</span></h3>
+          <p class="org">SURA</p>
+          <p class="d" lang="es">Python para procesar más de 700.000 registros de correo, automatización de ETL y dashboards en Power BI para decisiones de arquitectura digital.</p>
+          <p class="d" lang="en">Python to process 700,000+ email records, ETL automation and Power BI dashboards for digital-architecture decisions.</p>
+        </div>
+      </article>
+      <article class="row">
+        <span class="when"><span lang="es">jul 2021 – jun 2025</span><span lang="en">Jul 2021 – Jun 2025</span></span>
+        <div>
+          <h3><span lang="es">Ingeniera Industrial</span><span lang="en">Industrial Engineer</span></h3>
+          <p class="org">Maquicarmo y BM Aceros</p>
+          <p class="d" lang="es">Automatización de finanzas e inventario con Excel y VBA, programación de máquinas CNC y desarrollo del aplicativo web de la empresa en React.</p>
+          <p class="d" lang="en">Finance and inventory automation with Excel and VBA, CNC machine programming and the company's web app in React.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="form-h">
+    <div class="sec-h"><h2 id="form-h"><span lang="es">Formación.</span><span lang="en">Education.</span></h2></div>
+    <div class="cols">
+      <article class="cert">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="var(--link)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Google Cloud Professional Data Engineer</h3><p lang="es">Certificación profesional</p><p lang="en">Professional certification</p></div>
+      </article>
+      <article class="edu">
+        <ul>
+          <li><b><span lang="es">Maestría en Ciencia de Datos para Negocios</span><span lang="en">MSc in Data Science for Business</span></b><small>Centro Europeo de Posgrados</small><span class="y go"><span lang="es">En curso</span><span lang="en">In progress</span></span></li>
+          <li><b><span lang="es">Ingeniería de Software</span><span lang="en">Software Engineering</span></b><small>Universidad Cooperativa de Colombia</small><span class="y">2025</span></li>
+          <li><b><span lang="es">Ingeniería Industrial</span><span lang="en">Industrial Engineering</span></b><small>Universidad Cooperativa de Colombia</small><span class="y">2020</span></li>
         </ul>
-        <p class="minor" lang="es">También: Mejores prácticas de SQL en Databricks, Teradata Advanced SQL Engine 17.10, Introduction to the Teradata Database, bootcamp en inteligencia artificial y Programación con JavaScript.</p>
-        <p class="minor" lang="en">Also: SQL Best Practices on Databricks, Teradata Advanced SQL Engine 17.10, Introduction to the Teradata Database, an AI bootcamp and JavaScript Programming.</p>
+      </article>
+      <div class="stack">
+        <div><h4><span lang="es">Datos</span><span lang="en">Data</span></h4><p>SQL · Teradata<br>ETL / ELT<br>Databricks SQL</p></div>
+        <div><h4>Cloud</h4><p>Google Cloud<br>Azure Bot<br>FastAPI</p></div>
+        <div><h4><span lang="es">IA y código</span><span lang="en">AI and code</span></h4><p>Python · LLMs<br>LangGraph<br>Java · React</p></div>
+        <div><h4><span lang="es">Idiomas</span><span lang="en">Languages</span></h4><p><span lang="es">Español nativo<br>Inglés B1</span><span lang="en">Spanish, native<br>English B1</span></p></div>
       </div>
-    </div></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contacto" aria-labelledby="contacto-h">
+    <h2 id="contacto-h"><span lang="es">Hablemos.</span><span lang="en">Let's talk.</span></h2>
+    <p lang="es">Disponible para proyectos de ingeniería de datos part-time o remotos.</p>
+    <p lang="en">Available for part-time or remote data engineering work.</p>
+    <div class="mail"><output id="mail">diana.caro11@hotmail.com</output><button type="button" id="copy"><span lang="es">Copiar</span><span lang="en">Copy</span></button></div>
+    <div class="social">
+      <a class="more" href="https://www.linkedin.com/in/diana-carolina-rosero-bastidas-433060105" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="more" href="https://github.com/dianaroseroba" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </section>
 </main>
 
-<footer class="contact" id="contacto">
-  <div class="wrap contact-in">
-    <div>
-      <h2><span lang="es">¿Tienes datos<br>que <em>ordenar</em>?</span><span lang="en">Got data<br>that needs <em>order</em>?</span></h2>
-      <p lang="es">Busco proyectos de ingeniería de datos part-time o remotos. Escríbeme y conversamos.</p>
-      <p lang="en">I'm looking for part-time or remote data engineering work. Write to me and let's talk.</p>
-    </div>
-    <div class="clist">
-      <div class="crow"><span class="mono">Email</span><output id="mail">diana.caro11@hotmail.com</output><button class="copy" type="button" id="copy-mail"><span lang="es">Copiar</span><span lang="en">Copy</span></button></div>
-      <div class="crow"><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/diana-carolina-rosero-bastidas-433060105" target="_blank" rel="noopener">diana-carolina-rosero-bastidas</a></div>
-      <div class="crow"><span class="mono">GitHub</span><a href="https://github.com/dianaroseroba" target="_blank" rel="noopener">github.com/dianaroseroba</a></div>
-    </div>
-  </div>
-  <div class="wrap foot"><span>© 2026 Diana Carolina Rosero Bastidas</span><span>Pasto · Nariño · Colombia</span></div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Diana Carolina Rosero Bastidas</span><span>Pasto, Nariño, Colombia</span></div></footer>
 
 <script>
-(function(){
-  const root=document.documentElement;
-  function setLang(l){
-    root.setAttribute("data-lang",l); root.lang=l;
-    document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
-    try{localStorage.setItem("dr-lang",l)}catch(e){}
-  }
-  let saved=null; try{saved=localStorage.getItem("dr-lang")}catch(e){}
-  setLang(saved==="en"?"en":"es");
-  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
-  const btn=document.getElementById("copy-mail");
-  btn.addEventListener("click",()=>{
-    const t=document.getElementById("mail").textContent;
-    const done=()=>{btn.innerHTML=root.lang==="en"?"Copied":"Copiado";setTimeout(()=>{btn.innerHTML='<span lang="es">Copiar</span><span lang="en">Copy</span>'},1600)};
-    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r)};
-    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
-  });
-})();
-</script>
+{
+  const root = document.documentElement;
+  const setLang = l => {
+    root.dataset.lang = l; root.lang = l;
+    for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.l === l));
+    try { localStorage.setItem("dr-lang", l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("dr-lang"); } catch (e) {}
+  setLang(saved === "en" ? "en" : "es");
+  for (const b of document.querySelectorAll(".lang button")) b.addEventListener("click", () => setLang(b.dataset.l));
 
+  const btn = document.getElementById("copy");
+  const label = btn.innerHTML;
+  btn.addEventListener("click", () => {
+    const out = document.getElementById("mail");
+    const done = () => { btn.textContent = root.lang === "en" ? "Copied" : "Copiado"; setTimeout(() => { btn.innerHTML = label; }, 1600); };
+    const select = () => { const r = document.createRange(); r.selectNodeContents(out); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(out.textContent).then(done, select); } catch (e) { select(); }
+  });
+}
+</script>
 </body>
 </html>
