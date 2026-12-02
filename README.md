@@ -8,7 +8,7 @@ Portafolio personal. Ingeniera de datos en Pasto, Colombia: SQL (Teradata), Pyth
 
 - **Ingeniería de datos:** auditoría de un algoritmo de clasificación en SQL (cobertura de 49,6% a 99,5% en ~2,5 M de registros), agente de IA Text-to-SQL para Microsoft Teams, dataset para modelo predictivo (~1,18 M registros) y ETL de integración (70+ variables, ~968 mil registros).
 - **Aplicaciones:** Quinta Avenida (control de almacén y ventas para una tienda de ropa) y Sbelta (gestión integral para un spa), ambas en producción en Railway.
-- **Certificación:** Google Cloud Professional Data Engineer.
+- **Certificaciones:** Google Cloud Professional Data Engineer y Databricks Delivery Expert (Lakehouse Build y AWS Redshift Migration).
 
 ## Tecnología
 
